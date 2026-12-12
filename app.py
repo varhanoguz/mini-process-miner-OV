@@ -1,3 +1,4 @@
+import csv
 import streamlit as st
 import shutil
 import importlib
@@ -98,7 +99,17 @@ def apply_optional_column_includes(df: pd.DataFrame, colname: str, selected: lis
 # Main
 # ----------------------------
 if uploaded:
-    raw_df = pd.read_csv(uploaded)
+    try:
+        header = uploaded.readline().decode("utf-8-sig")
+        uploaded.seek(0)
+        delimiter = csv.Sniffer().sniff(header, delimiters=",;\t").delimiter
+        raw_df = pd.read_csv(
+            uploaded, sep=delimiter, encoding="utf-8-sig", dtype=str,
+            skipinitialspace=True, keep_default_na=False,
+        )
+    except (UnicodeError, csv.Error, pd.errors.ParserError, pd.errors.EmptyDataError):
+        st.error("Use a UTF-8 CSV with a comma, semicolon or tab separator and consistent columns.")
+        st.stop()
 
     # Validate columns early (we normalize to lowercase)
     required = {"case_id", "activity", "timestamp"}
@@ -106,7 +117,27 @@ if uploaded:
         st.error("CSV must include required columns: case_id, activity, timestamp. Optional: column1, column2, column3.")
         st.stop()
 
+    raw_df.columns = raw_df.columns.str.strip().str.lower()
+    if raw_df.columns.has_duplicates:
+        st.error("Use distinct column names.")
+        st.stop()
+    if raw_df["case_id"].is_unique and len(raw_df) > 1:
+        case_key = st.selectbox("Case identifier", ["case_id"] + [
+            name for name in raw_df.columns if name not in required
+        ])
+        if case_key != "case_id":
+            raw_df["case_id"] = raw_df[case_key]
+        else:
+            st.warning("Each case_id occurs once. Choose a shared case identifier to see transitions.")
+    for name in required:
+        raw_df[name] = raw_df[name].str.strip()
     df = ensure_parsed(raw_df)
+    df = df.loc[df["case_id"].ne("") & df["activity"].ne("")]
+    if df.empty:
+        st.error("No valid events. Check case identifiers, activities and timestamps.")
+        st.stop()
+    if len(df) < len(raw_df):
+        st.warning(f"Skipped {len(raw_df) - len(df)} incomplete or invalid events.")
 
     # ----------------------------
     # Sidebar filters (case/event + optional column1/2/3) FIRST
@@ -177,7 +208,7 @@ if uploaded:
         "Min activity frequency to KEEP",
         min_value=1, max_value=max_act_allowed, value=1,
         help="Drops activities whose total frequency is below this value (if enabled above)."
-    )
+    ) if max_act_allowed > 1 else 1
 
     # Create df_model after activity slider decision
     if apply_act_thresh_to_model:
@@ -199,7 +230,7 @@ if uploaded:
         "Min connection frequency to SHOW",
         min_value=1, max_value=max_edge_allowed, value=1,
         help="Hides low-frequency connections in the Connections/DFG views (visual-only)."
-    )
+    ) if max_edge_allowed > 1 else 1
 
     st.sidebar.markdown("---")
     st.sidebar.caption("Activity threshold may modify the model; connection threshold only affects visuals.")
@@ -220,8 +251,23 @@ if uploaded:
     # ----------------------------
     st.subheader("Activity frequency")
     act_counts = df_model["activity"].value_counts().rename_axis("activity").reset_index(name="count")
-    st.dataframe(act_counts[act_counts["count"] >= min_act], use_container_width=True)
-    st.bar_chart(act_counts.set_index("activity")["count"])
+    try:
+        from pyarrow import lib as arrow_lib
+    except (ImportError, OSError):
+        st.warning("PyArrow unavailable. Showing plain text tables without the bar chart.")
+        arrow_lib = None
+
+    def show_table(frame, **kwargs):
+        if arrow_lib is None:
+            st.text(frame.head(100).to_string(index=False))
+            if len(frame) > 100:
+                st.caption("Showing the first 100 rows.")
+        else:
+            st.dataframe(frame, **kwargs)
+
+    show_table(act_counts[act_counts["count"] >= min_act], use_container_width=True)
+    if arrow_lib is not None:
+        st.bar_chart(act_counts.set_index("activity")["count"])
 
     # ----------------------------
     # Variants (quick & dirty)
@@ -233,7 +279,7 @@ if uploaded:
             .value_counts()
         )
         st.subheader("Top variants (quick & dirty)")
-        st.dataframe(
+        show_table(
             variants.rename("count").reset_index().rename(columns={"index": "variant"}).head(20),
             use_container_width=True
         )
@@ -248,7 +294,7 @@ if uploaded:
     if edge_counts.empty:
         st.info("No transitions found after current filters.")
     else:
-        st.dataframe(edge_counts[edge_counts["count"] >= min_edge], use_container_width=True)
+        show_table(edge_counts[edge_counts["count"] >= min_edge], use_container_width=True)
 
     # ----------------------------
     # PM4Py visualizations (clean, frequency, performance, DFG)

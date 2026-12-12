@@ -3,3 +3,4 @@ pm4py==2.7.5
 pandas==2.1.4
 numpy==1.26.4
 graphviz==0.20.3
+pyarrow==15.0.2
