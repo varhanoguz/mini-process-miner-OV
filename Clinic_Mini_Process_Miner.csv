@@ -1,0 +1,691 @@
+case_id,activity,timestamp,column1,column2
+patient 0,First consult,2017-01-02 11:40:11,Dr. Anna,CS-0001
+patient 0,Blood test,2017-01-02 12:47:33,Lab,CS-0002
+patient 0,Physical test,2017-01-02 12:53:50,Nurse Jesse,CS-0003
+patient 0,Second consult,2017-01-02 16:21:06,Dr. Anna,CS-0004
+patient 0,Blood test,2017-01-03 12:47:33,Lab,CS-0688
+patient 0,Surgery,2017-01-05 13:23:09,Dr. Charlie,CS-0005
+patient 0,Final consult,2017-01-09 08:29:28,Dr. Ben,CS-0006
+patient 1,First consult,2017-01-02 12:50:35,Dr. Anna,CS-0007
+patient 1,Physical test,2017-01-02 13:59:14,Nurse Jesse,CS-0008
+patient 1,Blood test,2017-01-02 14:20:19,Lab,CS-0009
+patient 1,X-ray scan,2017-01-06 09:13:40,Team 1,CS-0010
+patient 1,Second consult,2017-01-06 10:38:04,Dr. Anna,CS-0011
+patient 1,Medicine,2017-01-06 11:47:36,Pharmacy,CS-0012
+patient 1,Final consult,2017-01-06 16:49:21,Dr. Anna,CS-0013
+patient 10,First consult,2017-01-17 14:13:17,Dr. Anna,CS-0069
+patient 10,Physical test,2017-01-18 13:35:24,Nurse Corey,CS-0070
+patient 10,Blood test,2017-01-18 13:50:11,Lab,CS-0071
+patient 10,X-ray scan,2017-01-23 15:43:03,Team 1,CS-0072
+patient 10,Second consult,2017-01-25 14:51:38,Dr. Bob,CS-0073
+patient 10,Medicine,2017-01-26 09:10:40,Pharmacy,CS-0074
+patient 10,Final consult,2017-01-30 11:19:19,Dr. Ben,CS-0075
+patient 11,First consult,2017-01-19 13:35:20,Dr. Bob,CS-0076
+patient 11,Physical test,2017-01-19 15:52:24,Nurse Corey,CS-0077
+patient 11,Blood test,2017-01-19 16:26:25,Lab,CS-0078
+patient 11,X-ray scan,2017-01-20 10:39:39,Team 2,CS-0079
+patient 11,Second consult,2017-01-24 14:06:44,Dr. Anna,CS-0080
+patient 11,Surgery,2017-01-31 08:07:04,Dr. Alex,CS-0081
+patient 11,Final consult,2017-02-02 10:13:13,Dr. Anna,CS-0082
+patient 12,First consult,2017-01-20 11:43:38,Dr. Bob,CS-0083
+patient 12,Blood test,2017-01-20 12:45:10,Lab,CS-0084
+patient 12,X-ray scan,2017-01-23 16:08:16,Team 2,CS-0085
+patient 12,Physical test,2017-01-23 16:48:55,Nurse Jesse,CS-0086
+patient 12,Second consult,2017-01-26 11:49:02,Dr. Bob,CS-0087
+patient 12,Medicine,2017-01-26 12:53:26,Pharmacy,CS-0088
+patient 12,Final consult,2017-01-27 11:18:57,Dr. Ben,CS-0089
+patient 13,First consult,2017-01-23 15:09:10,Dr. Bob,CS-0090
+patient 13,X-ray scan,2017-01-25 12:29:05,Team 2,CS-0091
+patient 13,Physical test,2017-01-25 13:34:31,Nurse Jesse,CS-0092
+patient 13,Blood test,2017-01-25 14:25:04,Lab,CS-0093
+patient 13,Second consult,2017-01-27 12:37:29,Dr. Anna,CS-0094
+patient 13,Medicine,2017-01-27 14:47:02,Pharmacy,CS-0095
+patient 13,Final consult,2017-01-31 15:49:44,Dr. Ben,CS-0096
+patient 14,First consult,2017-01-25 13:13:36,Dr. Bob,CS-0097
+patient 14,Blood test,2017-01-25 14:17:20,Lab,CS-0098
+patient 14,X-ray scan,2017-01-27 12:20:17,Team 2,CS-0099
+patient 14,Physical test,2017-01-27 13:08:46,Nurse Corey,CS-0100
+patient 14,Second consult,2017-01-30 12:22:16,Dr. Anna,CS-0101
+patient 14,Medicine,2017-01-30 14:37:05,Pharmacy,CS-0102
+patient 14,Final consult,2017-02-02 10:52:11,Dr. Anna,CS-0103
+patient 15,First consult,2017-01-26 11:23:03,Dr. Anna,CS-0104
+patient 15,Physical test,2017-01-26 14:42:41,Nurse Jesse,CS-0105
+patient 15,Blood test,2017-01-26 14:47:15,Lab,CS-0106
+patient 15,Second consult,2017-01-31 14:11:01,Dr. Anna,CS-0107
+patient 15,Medicine,2017-01-31 16:15:51,Pharmacy,CS-0108
+patient 15,Final consult,2017-02-03 09:18:04,Dr. Anna,CS-0109
+patient 16,First consult,2017-01-26 16:47:05,Dr. Anna,CS-0110
+patient 16,Physical test,2017-01-27 14:10:15,Nurse Jesse,CS-0111
+patient 16,Blood test,2017-01-27 14:58:11,Lab,CS-0112
+patient 16,X-ray scan,2017-02-01 11:49:28,Team 1,CS-0113
+patient 16,Second consult,2017-02-06 09:11:56,Dr. Bob,CS-0114
+patient 16,Medicine,2017-02-06 10:31:45,Pharmacy,CS-0115
+patient 16,Final consult,2017-02-07 08:55:43,Dr. Ben,CS-0116
+patient 17,First consult,2017-01-27 12:02:23,Dr. Bob,CS-0117
+patient 17,Physical test,2017-01-30 16:25:12,Nurse Corey,CS-0118
+patient 17,X-ray scan,2017-02-02 12:23:06,Team 2,CS-0119
+patient 17,Blood test,2017-02-02 13:16:01,Lab,CS-0120
+patient 17,Second consult,2017-02-08 09:18:46,Dr. Bob,CS-0121
+patient 17,Medicine,2017-02-08 12:38:03,Pharmacy,CS-0122
+patient 17,Final consult,2017-02-09 12:46:25,Dr. Ben,CS-0123
+patient 18,First consult,2017-01-30 13:24:38,Dr. Bob,CS-0124
+patient 18,X-ray scan,2017-01-31 15:35:41,Team 2,CS-0125
+patient 18,Blood test,2017-01-31 15:51:55,Lab,CS-0126
+patient 18,Physical test,2017-01-31 16:19:59,Nurse Jesse,CS-0127
+patient 18,Second consult,2017-02-03 15:42:28,Dr. Anna,CS-0128
+patient 18,Medicine,2017-02-06 08:59:22,Pharmacy,CS-0129
+patient 18,Final consult,2017-02-07 10:13:20,Dr. Ben,CS-0130
+patient 19,First consult,2017-01-31 11:39:22,Dr. Anna,CS-0131
+patient 19,Blood test,2017-01-31 12:55:08,Lab,CS-0132
+patient 19,X-ray scan,2017-02-03 11:09:17,Team 2,CS-0133
+patient 19,Physical test,2017-02-03 11:31:52,Nurse Corey,CS-0134
+patient 19,Second consult,2017-02-08 12:00:35,Dr. Bob,CS-0135
+patient 19,Medicine,2017-02-08 13:12:06,Pharmacy,CS-0136
+patient 19,Final consult,2017-02-10 09:34:06,Dr. Ben,CS-0137
+patient 2,First consult,2017-01-04 10:02:49,Dr. Anna,CS-0014
+patient 2,Physical test,2017-01-06 09:05:01,Nurse Jesse,CS-0015
+patient 2,X-ray scan,2017-01-10 08:05:47,Team 2,CS-0016
+patient 2,Blood test,2017-01-10 09:12:09,Lab,CS-0017
+patient 2,Second consult,2017-01-12 16:32:00,Dr. Anna,CS-0018
+patient 2,Medicine,2017-01-13 10:32:51,Pharmacy,CS-0019
+patient 2,Final consult,2017-01-17 11:54:48,Dr. Ben,CS-0020
+patient 20,First consult,2017-02-01 13:54:11,Dr. Anna,CS-0138
+patient 20,Blood test,2017-02-01 15:08:31,Lab,CS-0139
+patient 20,Physical test,2017-02-02 11:04:38,Nurse Jesse,CS-0140
+patient 20,X-ray scan,2017-02-03 15:59:58,Team 1,CS-0141
+patient 20,Second consult,2017-02-08 09:23:33,Dr. Bob,CS-0142
+patient 20,Medicine,2017-02-08 10:48:10,Pharmacy,CS-0143
+patient 20,Final consult,2017-02-09 15:48:55,Dr. Anna,CS-0144
+patient 21,First consult,2017-02-02 14:06:22,Dr. Bob,CS-0145
+patient 21,X-ray scan,2017-02-06 11:07:50,Team 2,CS-0146
+patient 21,Blood test,2017-02-06 11:27:48,Lab,CS-0147
+patient 21,Physical test,2017-02-06 11:42:09,Nurse Jesse,CS-0148
+patient 21,Second consult,2017-02-09 12:09:11,Dr. Anna,CS-0149
+patient 21,Surgery,2017-02-13 14:24:28,Dr. Charlie,CS-0150
+patient 21,Final consult,2017-02-14 09:35:22,Dr. Anna,CS-0151
+patient 22,First consult,2017-02-06 10:25:17,Dr. Bob,CS-0152
+patient 22,Blood test,2017-02-06 11:38:00,Lab,CS-0153
+patient 22,Physical test,2017-02-07 13:38:55,Nurse Jesse,CS-0154
+patient 22,X-ray scan,2017-02-10 15:32:09,Team 1,CS-0155
+patient 22,Second consult,2017-02-15 15:52:53,Dr. Anna,CS-0156
+patient 22,Medicine,2017-02-16 09:18:00,Pharmacy,CS-0157
+patient 22,Final consult,2017-02-16 13:25:47,Dr. Ben,CS-0158
+patient 23,First consult,2017-02-07 11:49:06,Dr. Anna,CS-0159
+patient 23,X-ray scan,2017-02-08 09:56:27,Team 2,CS-0160
+patient 23,Blood test,2017-02-08 10:07:43,Lab,CS-0161
+patient 23,Physical test,2017-02-08 11:55:36,Nurse Corey,CS-0162
+patient 23,Second consult,2017-02-13 16:12:01,Dr. Bob,CS-0163
+patient 23,Surgery,2017-02-20 15:19:54,Dr. Alex,CS-0164
+patient 23,Final consult,2017-02-23 11:30:26,Dr. Anna,CS-0165
+patient 24,First consult,2017-02-08 12:08:50,Dr. Bob,CS-0166
+patient 24,Blood test,2017-02-08 13:28:41,Lab,CS-0167
+patient 24,Physical test,2017-02-10 08:24:23,Nurse Corey,CS-0168
+patient 24,X-ray scan,2017-02-10 09:59:48,Team 1,CS-0169
+patient 24,Second consult,2017-02-14 10:22:13,Dr. Anna,CS-0170
+patient 24,Medicine,2017-02-14 12:37:44,Pharmacy,CS-0171
+patient 24,Final consult,2017-02-14 15:44:39,Dr. Anna,CS-0172
+patient 25,First consult,2017-02-08 14:30:20,Dr. Bob,CS-0173
+patient 25,Physical test,2017-02-09 12:40:44,Nurse Corey,CS-0174
+patient 25,Blood test,2017-02-09 13:31:11,Lab,CS-0175
+patient 25,Second consult,2017-02-09 14:31:47,Dr. Bob,CS-0176
+patient 25,Medicine,2017-02-10 08:46:47,Pharmacy,CS-0177
+patient 25,Final consult,2017-02-13 10:54:46,Dr. Ben,CS-0178
+patient 26,First consult,2017-02-10 08:45:27,Dr. Bob,CS-0179
+patient 26,X-ray scan,2017-02-14 10:47:38,Team 2,CS-0180
+patient 26,Physical test,2017-02-14 11:15:21,Nurse Jesse,CS-0181
+patient 26,Blood test,2017-02-14 12:36:13,Lab,CS-0182
+patient 26,Second consult,2017-02-15 10:58:39,Dr. Anna,CS-0183
+patient 26,Medicine,2017-02-15 12:07:00,Pharmacy,CS-0184
+patient 26,Final consult,2017-02-17 15:15:51,Dr. Ben,CS-0185
+patient 27,First consult,2017-02-10 10:07:44,Dr. Bob,CS-0186
+patient 27,Physical test,2017-02-13 14:15:25,Nurse Corey,CS-0187
+patient 27,Blood test,2017-02-13 15:06:58,Lab,CS-0188
+patient 27,Second consult,2017-02-15 15:27:16,Dr. Bob,CS-0189
+patient 27,Surgery,2017-02-17 13:32:48,Dr. Quinn,CS-0190
+patient 27,Final consult,2017-02-17 14:45:21,Dr. Anna,CS-0191
+patient 28,First consult,2017-02-10 16:32:01,Dr. Bob,CS-0192
+patient 28,Blood test,2017-02-13 08:48:23,Lab,CS-0193
+patient 28,Physical test,2017-02-13 10:13:27,Nurse Corey,CS-0194
+patient 28,X-ray scan,2017-02-17 14:00:06,Team 2,CS-0195
+patient 28,Second consult,2017-02-20 16:18:50,Dr. Anna,CS-0196
+patient 28,Medicine,2017-02-21 10:44:42,Pharmacy,CS-0197
+patient 28,Final consult,2017-02-22 13:45:13,Dr. Ben,CS-0198
+patient 29,First consult,2017-02-13 16:54:28,Dr. Bob,CS-0199
+patient 29,Blood test,2017-02-14 09:01:47,Lab,CS-0200
+patient 29,Physical test,2017-02-15 10:02:05,Nurse Jesse,CS-0201
+patient 29,Second consult,2017-02-20 16:21:52,Dr. Anna,CS-0202
+patient 29,Medicine,2017-02-21 08:22:46,Pharmacy,CS-0203
+patient 29,Final consult,2017-02-22 11:42:21,Dr. Anna,CS-0204
+patient 3,First consult,2017-01-05 16:10:58,Dr. Anna,CS-0021
+patient 3,Blood test,2017-01-06 08:15:00,Lab,CS-0022
+patient 3,X-ray scan,2017-01-11 11:36:39,Team 2,CS-0023
+patient 3,Physical test,2017-01-11 12:38:58,Nurse Corey,CS-0024
+patient 3,Second consult,2017-01-13 10:48:35,Dr. Anna,CS-0025
+patient 3,Medicine,2017-01-13 13:51:21,Pharmacy,CS-0026
+patient 3,Final consult,2017-01-17 13:17:06,Dr. Ben,CS-0027
+patient 30,First consult,2017-02-14 15:55:26,Dr. Bob,CS-0205
+patient 30,Blood test,2017-02-14 17:22:32,Lab,CS-0206
+patient 30,Physical test,2017-02-15 14:05:13,Nurse Corey,CS-0207
+patient 30,X-ray scan,2017-02-15 14:13:11,Team 1,CS-0208
+patient 30,Second consult,2017-02-17 12:22:36,Dr. Bob,CS-0209
+patient 30,Medicine,2017-02-17 13:41:15,Pharmacy,CS-0210
+patient 30,Final consult,2017-02-21 17:00:10,Dr. Anna,CS-0211
+patient 31,First consult,2017-02-15 10:56:47,Dr. Anna,CS-0212
+patient 31,X-ray scan,2017-02-16 11:26:26,Team 2,CS-0213
+patient 31,Physical test,2017-02-16 11:55:52,Nurse Jesse,CS-0214
+patient 31,Blood test,2017-02-16 12:22:32,Lab,CS-0215
+patient 31,Second consult,2017-02-20 11:47:14,Dr. Anna,CS-0216
+patient 31,Medicine,2017-02-20 14:00:52,Pharmacy,CS-0217
+patient 31,Final consult,2017-02-22 10:30:39,Dr. Ben,CS-0218
+patient 32,First consult,2017-02-16 17:09:32,Dr. Anna,CS-0219
+patient 32,X-ray scan,2017-02-17 11:13:41,Team 2,CS-0220
+patient 32,Blood test,2017-02-17 11:27:14,Lab,CS-0221
+patient 32,Physical test,2017-02-17 12:42:23,Nurse Corey,CS-0222
+patient 32,Second consult,2017-02-21 09:50:52,Dr. Bob,CS-0223
+patient 32,Medicine,2017-02-21 12:54:29,Pharmacy,CS-0224
+patient 32,Final consult,2017-02-23 08:56:17,Dr. Anna,CS-0225
+patient 33,First consult,2017-02-17 15:27:23,Dr. Anna,CS-0226
+patient 33,Physical test,2017-02-20 08:43:18,Nurse Jesse,CS-0227
+patient 33,Blood test,2017-02-20 10:09:21,Lab,CS-0228
+patient 33,X-ray scan,2017-02-22 08:29:29,Team 1,CS-0229
+patient 33,Second consult,2017-02-23 08:45:32,Dr. Bob,CS-0230
+patient 33,Surgery,2017-02-23 17:13:41,Dr. Alex,CS-0231
+patient 33,Final consult,2017-02-27 08:21:38,Dr. Anna,CS-0232
+patient 34,First consult,2017-02-20 10:46:53,Dr. Anna,CS-0233
+patient 34,Blood test,2017-02-20 12:13:18,Lab,CS-0234
+patient 34,Physical test,2017-02-21 16:06:06,Nurse Jesse,CS-0235
+patient 34,X-ray scan,2017-02-21 16:54:44,Team 2,CS-0236
+patient 34,Second consult,2017-02-27 15:03:21,Dr. Anna,CS-0237
+patient 34,Medicine,2017-02-28 09:10:28,Pharmacy,CS-0238
+patient 34,Final consult,2017-03-02 13:24:27,Dr. Anna,CS-0239
+patient 35,First consult,2017-02-20 17:09:45,Dr. Anna,CS-0240
+patient 35,Blood test,2017-02-20 18:13:03,Lab,CS-0241
+patient 35,Physical test,2017-02-21 10:38:45,Nurse Corey,CS-0242
+patient 35,Second consult,2017-02-22 16:53:58,Dr. Bob,CS-0243
+patient 35,Medicine,2017-02-23 10:22:22,Pharmacy,CS-0244
+patient 35,Final consult,2017-02-23 14:36:45,Dr. Ben,CS-0245
+patient 36,First consult,2017-02-21 07:31:07,Dr. Anna,CS-0246
+patient 36,Physical test,2017-02-21 11:43:22,Nurse Jesse,CS-0247
+patient 36,X-ray scan,2017-02-23 10:44:09,Team 2,CS-0248
+patient 36,Blood test,2017-02-23 11:09:43,Lab,CS-0249
+patient 36,Second consult,2017-02-24 15:15:52,Dr. Anna,CS-0250
+patient 36,Surgery,2017-02-27 15:15:53,Dr. Quinn,CS-0251
+patient 36,Final consult,2017-03-02 08:18:02,Dr. Anna,CS-0252
+patient 37,First consult,2017-02-22 11:41:54,Dr. Bob,CS-0253
+patient 37,X-ray scan,2017-02-28 17:01:18,Team 2,CS-0254
+patient 37,Blood test,2017-02-28 17:24:35,Lab,CS-0255
+patient 37,Physical test,2017-03-01 09:29:14,Nurse Corey,CS-0256
+patient 37,Second consult,2017-03-06 14:34:40,Dr. Bob,CS-0257
+patient 37,Medicine,2017-03-07 08:55:50,Pharmacy,CS-0258
+patient 37,Final consult,2017-03-09 12:22:03,Dr. Ben,CS-0259
+patient 38,First consult,2017-02-24 10:04:44,Dr. Anna,CS-0260
+patient 38,Blood test,2017-02-24 11:33:34,Lab,CS-0261
+patient 38,X-ray scan,2017-02-27 15:25:30,Team 1,CS-0262
+patient 38,Physical test,2017-02-27 16:05:27,Nurse Jesse,CS-0263
+patient 38,Second consult,2017-03-02 15:26:48,Dr. Anna,CS-0264
+patient 38,Medicine,2017-03-03 08:43:29,Pharmacy,CS-0265
+patient 38,Final consult,2017-03-07 10:52:38,Dr. Anna,CS-0266
+patient 39,First consult,2017-02-27 13:18:06,Dr. Bob,CS-0267
+patient 39,Blood test,2017-02-27 14:37:41,Lab,CS-0268
+patient 39,X-ray scan,2017-02-27 16:46:01,Team 2,CS-0269
+patient 39,Physical test,2017-02-28 16:34:18,Nurse Jesse,CS-0270
+patient 39,Second consult,2017-03-01 10:57:57,Dr. Anna,CS-0271
+patient 39,Medicine,2017-03-01 13:21:33,Pharmacy,CS-0272
+patient 39,Final consult,2017-03-02 12:32:44,Dr. Anna,CS-0273
+patient 4,First consult,2017-01-09 12:35:37,Dr. Bob,CS-0028
+patient 4,Blood test,2017-01-09 13:44:25,Lab,CS-0029
+patient 4,Physical test,2017-01-10 13:49:40,Nurse Corey,CS-0030
+patient 4,X-ray scan,2017-01-13 13:39:04,Team 1,CS-0031
+patient 4,Second consult,2017-01-18 15:47:58,Dr. Anna,CS-0032
+patient 4,Medicine,2017-01-19 08:53:27,Pharmacy,CS-0033
+patient 4,Final consult,2017-01-23 08:58:31,Dr. Ben,CS-0034
+patient 40,First consult,2017-02-28 12:37:53,Dr. Bob,CS-0274
+patient 40,Physical test,2017-03-01 13:01:02,Nurse Corey,CS-0275
+patient 40,Blood test,2017-03-01 13:49:56,Lab,CS-0276
+patient 40,X-ray scan,2017-03-01 14:32:05,Team 2,CS-0277
+patient 40,Second consult,2017-03-02 14:32:32,Dr. Anna,CS-0278
+patient 40,Surgery,2017-03-03 14:48:00,Dr. Quinn,CS-0279
+patient 40,Final consult,2017-03-03 16:17:10,Dr. Ben,CS-0280
+patient 41,First consult,2017-02-28 14:00:26,Dr. Anna,CS-0281
+patient 41,X-ray scan,2017-03-02 10:28:00,Team 2,CS-0282
+patient 41,Physical test,2017-03-02 13:15:38,Nurse Corey,CS-0283
+patient 41,Blood test,2017-03-02 14:09:52,Lab,CS-0284
+patient 41,Second consult,2017-03-03 14:10:57,Dr. Bob,CS-0285
+patient 41,Medicine,2017-03-03 16:34:57,Pharmacy,CS-0286
+patient 41,Final consult,2017-03-07 15:45:53,Dr. Anna,CS-0287
+patient 42,First consult,2017-03-02 11:06:48,Dr. Anna,CS-0288
+patient 42,Blood test,2017-03-02 12:32:35,Lab,CS-0289
+patient 42,Physical test,2017-03-03 09:13:02,Nurse Jesse,CS-0290
+patient 42,Second consult,2017-03-07 09:34:28,Dr. Bob,CS-0291
+patient 42,Medicine,2017-03-07 12:42:26,Pharmacy,CS-0292
+patient 42,Final consult,2017-03-09 15:57:09,Dr. Ben,CS-0293
+patient 43,First consult,2017-03-02 14:32:58,Dr. Anna,CS-0294
+patient 43,Blood test,2017-03-02 15:34:37,Lab,CS-0295
+patient 43,X-ray scan,2017-03-03 15:53:48,Team 2,CS-0296
+patient 43,Physical test,2017-03-06 08:53:20,Nurse Corey,CS-0297
+patient 43,Second consult,2017-03-07 16:22:55,Dr. Bob,CS-0298
+patient 43,Medicine,2017-03-08 08:39:52,Pharmacy,CS-0299
+patient 43,Final consult,2017-03-09 15:01:51,Dr. Anna,CS-0300
+patient 44,First consult,2017-03-06 11:37:40,Dr. Anna,CS-0301
+patient 44,Blood test,2017-03-06 12:51:40,Lab,CS-0302
+patient 44,Physical test,2017-03-06 14:07:06,Nurse Jesse,CS-0303
+patient 44,X-ray scan,2017-03-08 15:57:26,Team 1,CS-0304
+patient 44,Second consult,2017-03-10 14:12:50,Dr. Bob,CS-0305
+patient 44,Medicine,2017-03-13 08:37:05,Pharmacy,CS-0306
+patient 44,Final consult,2017-03-15 10:55:33,Dr. Anna,CS-0307
+patient 45,First consult,2017-03-07 13:06:04,Dr. Bob,CS-0308
+patient 45,Physical test,2017-03-08 09:18:16,Nurse Jesse,CS-0309
+patient 45,Blood test,2017-03-08 09:29:00,Lab,CS-0310
+patient 45,X-ray scan,2017-03-13 14:29:16,Team 2,CS-0311
+patient 45,Second consult,2017-03-17 12:48:08,Dr. Anna,CS-0312
+patient 45,Medicine,2017-03-17 16:02:52,Pharmacy,CS-0313
+patient 45,Final consult,2017-03-20 12:32:46,Dr. Anna,CS-0314
+patient 46,First consult,2017-03-08 10:07:29,Dr. Anna,CS-0315
+patient 46,Physical test,2017-03-09 09:25:38,Nurse Corey,CS-0316
+patient 46,Blood test,2017-03-09 09:43:06,Lab,CS-0317
+patient 46,X-ray scan,2017-03-13 11:09:48,Team 2,CS-0318
+patient 46,Second consult,2017-03-15 15:22:45,Dr. Anna,CS-0319
+patient 46,Medicine,2017-03-15 16:49:38,Pharmacy,CS-0320
+patient 46,Final consult,2017-03-20 11:10:16,Dr. Anna,CS-0321
+patient 47,First consult,2017-03-10 09:27:44,Dr. Anna,CS-0322
+patient 47,X-ray scan,2017-03-16 11:37:27,Team 1,CS-0323
+patient 47,Blood test,2017-03-16 11:56:43,Lab,CS-0324
+patient 47,Physical test,2017-03-16 12:21:37,Nurse Jesse,CS-0325
+patient 47,Second consult,2017-03-21 16:24:41,Dr. Anna,CS-0326
+patient 47,Surgery,2017-03-23 14:44:57,Dr. Alex,CS-0327
+patient 47,Final consult,2017-03-27 12:10:48,Dr. Anna,CS-0328
+patient 48,First consult,2017-03-10 16:51:31,Dr. Anna,CS-0329
+patient 48,Second consult,2017-03-13 15:14:44,Dr. Anna,CS-0330
+patient 48,Medicine,2017-03-13 16:40:09,Pharmacy,CS-0331
+patient 48,Final consult,2017-03-15 14:51:56,Dr. Ben,CS-0332
+patient 49,First consult,2017-03-13 10:20:01,Dr. Bob,CS-0333
+patient 49,Physical test,2017-03-14 15:48:49,Nurse Corey,CS-0334
+patient 49,X-ray scan,2017-03-16 08:33:34,Team 2,CS-0335
+patient 49,Blood test,2017-03-16 09:24:14,Lab,CS-0336
+patient 49,Second consult,2017-03-20 09:35:56,Dr. Bob,CS-0337
+patient 49,Medicine,2017-03-20 10:42:23,Pharmacy,CS-0338
+patient 49,Final consult,2017-03-22 15:43:30,Dr. Ben,CS-0339
+patient 5,First consult,2017-01-11 09:58:23,Dr. Anna,CS-0035
+patient 5,Physical test,2017-01-11 16:17:39,Nurse Jesse,CS-0036
+patient 5,X-ray scan,2017-01-11 16:25:11,Team 2,CS-0037
+patient 5,Blood test,2017-01-11 17:29:14,Lab,CS-0038
+patient 5,Second consult,2017-01-16 13:30:45,Dr. Anna,CS-0039
+patient 5,Surgery,2017-01-19 12:40:02,Dr. Rudy,CS-0040
+patient 5,Final consult,2017-01-20 12:53:16,Dr. Ben,CS-0041
+patient 50,First consult,2017-03-14 12:46:07,Dr. Bob,CS-0340
+patient 50,Blood test,2017-03-14 14:12:15,Lab,CS-0341
+patient 50,X-ray scan,2017-03-20 10:55:04,Team 1,CS-0342
+patient 50,Physical test,2017-03-20 11:13:52,Nurse Jesse,CS-0343
+patient 50,Second consult,2017-03-22 15:38:58,Dr. Bob,CS-0344
+patient 50,Medicine,2017-03-23 10:08:32,Pharmacy,CS-0345
+patient 50,Final consult,2017-03-27 09:18:42,Dr. Anna,CS-0346
+patient 51,First consult,2017-03-15 14:48:17,Dr. Anna,CS-0347
+patient 51,Blood test,2017-03-15 16:05:37,Lab,CS-0348
+patient 51,Physical test,2017-03-16 14:56:52,Nurse Corey,CS-0349
+patient 51,X-ray scan,2017-03-17 15:59:13,Team 2,CS-0350
+patient 51,Second consult,2017-03-23 10:18:36,Dr. Bob,CS-0351
+patient 51,Medicine,2017-03-23 12:23:03,Pharmacy,CS-0352
+patient 51,Final consult,2017-03-27 11:26:38,Dr. Anna,CS-0353
+patient 52,First consult,2017-03-16 12:56:35,Dr. Bob,CS-0354
+patient 52,Physical test,2017-03-17 15:04:05,Nurse Jesse,CS-0355
+patient 52,Blood test,2017-03-17 15:08:07,Lab,CS-0356
+patient 52,Second consult,2017-03-22 15:11:45,Dr. Anna,CS-0357
+patient 52,Medicine,2017-03-22 16:34:19,Pharmacy,CS-0358
+patient 52,Final consult,2017-03-23 13:38:57,Dr. Ben,CS-0359
+patient 53,First consult,2017-03-20 11:01:55,Dr. Anna,CS-0360
+patient 53,X-ray scan,2017-03-24 10:31:48,Team 1,CS-0361
+patient 53,Physical test,2017-03-24 11:02:39,Nurse Corey,CS-0362
+patient 53,Blood test,2017-03-24 11:08:22,Lab,CS-0363
+patient 53,Second consult,2017-03-27 14:25:23,Dr. Anna,CS-0364
+patient 53,Medicine,2017-03-27 16:33:46,Pharmacy,CS-0365
+patient 53,Final consult,2017-03-29 15:44:35,Dr. Ben,CS-0366
+patient 54,First consult,2017-03-21 08:04:08,Dr. Bob,CS-0367
+patient 54,Blood test,2017-03-21 09:30:54,Lab,CS-0368
+patient 54,X-ray scan,2017-03-22 08:30:11,Team 1,CS-0369
+patient 54,Physical test,2017-03-22 09:37:41,Nurse Jesse,CS-0370
+patient 54,Second consult,2017-03-22 16:44:21,Dr. Anna,CS-0371
+patient 54,Medicine,2017-03-23 08:58:13,Pharmacy,CS-0372
+patient 54,Final consult,2017-03-24 15:11:19,Dr. Anna,CS-0373
+patient 55,First consult,2017-03-22 09:18:12,Dr. Anna,CS-0374
+patient 55,Blood test,2017-03-22 10:26:31,Lab,CS-0375
+patient 55,Physical test,2017-03-23 10:26:10,Nurse Corey,CS-0376
+patient 55,X-ray scan,2017-03-23 10:57:34,Team 1,CS-0377
+patient 55,Second consult,2017-03-27 12:04:01,Dr. Anna,CS-0378
+patient 55,Medicine,2017-03-27 15:30:24,Pharmacy,CS-0379
+patient 55,Final consult,2017-03-27 16:44:53,Dr. Ben,CS-0380
+patient 56,First consult,2017-03-23 10:22:44,Dr. Anna,CS-0381
+patient 56,Physical test,2017-03-23 11:38:33,Nurse Corey,CS-0382
+patient 56,X-ray scan,2017-03-24 14:52:02,Team 2,CS-0383
+patient 56,Blood test,2017-03-24 15:14:38,Lab,CS-0384
+patient 56,Second consult,2017-03-29 14:34:09,Dr. Anna,CS-0385
+patient 56,Medicine,2017-03-29 15:48:49,Pharmacy,CS-0386
+patient 56,Final consult,2017-04-03 10:12:54,Dr. Anna,CS-0387
+patient 57,First consult,2017-03-27 08:34:57,Dr. Bob,CS-0388
+patient 57,Blood test,2017-03-27 09:38:41,Lab,CS-0389
+patient 57,X-ray scan,2017-03-30 14:03:38,Team 1,CS-0390
+patient 57,Physical test,2017-03-30 15:03:25,Nurse Jesse,CS-0391
+patient 57,Second consult,2017-03-31 11:30:47,Dr. Bob,CS-0392
+patient 57,Medicine,2017-03-31 12:53:19,Pharmacy,CS-0393
+patient 57,Final consult,2017-03-31 15:07:30,Dr. Ben,CS-0394
+patient 58,First consult,2017-03-27 13:52:39,Dr. Anna,CS-0395
+patient 58,X-ray scan,2017-04-03 08:57:57,Team 1,CS-0396
+patient 58,Physical test,2017-04-03 10:11:53,Nurse Jesse,CS-0397
+patient 58,Blood test,2017-04-03 10:52:39,Lab,CS-0398
+patient 58,Second consult,2017-04-06 16:08:52,Dr. Bob,CS-0399
+patient 58,Medicine,2017-04-07 08:36:16,Pharmacy,CS-0400
+patient 58,Final consult,2017-04-11 09:43:09,Dr. Ben,CS-0401
+patient 59,First consult,2017-03-28 11:19:41,Dr. Bob,CS-0402
+patient 59,X-ray scan,2017-03-31 09:37:25,Team 1,CS-0403
+patient 59,Blood test,2017-03-31 09:38:03,Lab,CS-0404
+patient 59,Physical test,2017-03-31 10:39:05,Nurse Jesse,CS-0405
+patient 59,Second consult,2017-04-04 10:01:13,Dr. Anna,CS-0406
+patient 59,Medicine,2017-04-04 12:27:42,Pharmacy,CS-0407
+patient 59,Final consult,2017-04-05 10:36:17,Dr. Anna,CS-0408
+patient 6,First consult,2017-01-12 17:18:39,Dr. Bob,CS-0042
+patient 6,Physical test,2017-01-12 17:40:43,Nurse Jesse,CS-0043
+patient 6,Blood test,2017-01-13 09:24:02,Lab,CS-0044
+patient 6,X-ray scan,2017-01-18 10:18:48,Team 2,CS-0045
+patient 6,Second consult,2017-01-23 14:38:21,Dr. Bob,CS-0046
+patient 6,Surgery,2017-01-25 10:44:05,Dr. Rudy,CS-0047
+patient 6,Final consult,2017-01-27 12:02:52,Dr. Anna,CS-0048
+patient 60,First consult,2017-03-30 08:24:53,Dr. Bob,CS-0409
+patient 60,Blood test,2017-03-30 09:43:26,Lab,CS-0410
+patient 60,X-ray scan,2017-03-31 14:33:03,Team 1,CS-0411
+patient 60,Physical test,2017-03-31 14:45:43,Nurse Jesse,CS-0412
+patient 60,Second consult,2017-04-03 11:15:35,Dr. Anna,CS-0413
+patient 60,Medicine,2017-04-03 12:22:29,Pharmacy,CS-0414
+patient 60,Final consult,2017-04-05 13:32:12,Dr. Ben,CS-0415
+patient 61,First consult,2017-03-30 13:51:15,Dr. Anna,CS-0416
+patient 61,X-ray scan,2017-03-31 13:56:19,Team 2,CS-0417
+patient 61,Physical test,2017-04-03 12:06:01,Nurse Corey,CS-0418
+patient 61,Blood test,2017-04-03 12:10:32,Lab,CS-0419
+patient 61,Second consult,2017-04-03 13:28:51,Dr. Bob,CS-0420
+patient 61,Medicine,2017-04-03 15:50:08,Pharmacy,CS-0421
+patient 61,Final consult,2017-04-05 16:17:27,Dr. Ben,CS-0422
+patient 62,First consult,2017-03-30 15:19:58,Dr. Bob,CS-0423
+patient 62,X-ray scan,2017-04-06 08:46:50,Team 2,CS-0424
+patient 62,Physical test,2017-04-06 09:23:02,Nurse Jesse,CS-0425
+patient 62,Blood test,2017-04-06 09:46:45,Lab,CS-0426
+patient 62,Second consult,2017-04-06 11:51:33,Dr. Bob,CS-0427
+patient 62,Surgery,2017-04-11 11:04:19,Dr. Charlie,CS-0428
+patient 62,Final consult,2017-04-12 15:21:36,Dr. Anna,CS-0429
+patient 63,First consult,2017-03-31 15:33:44,Dr. Bob,CS-0430
+patient 63,X-ray scan,2017-04-05 11:40:47,Team 1,CS-0431
+patient 63,Physical test,2017-04-05 12:02:35,Nurse Jesse,CS-0432
+patient 63,Blood test,2017-04-05 12:22:24,Lab,CS-0433
+patient 63,Second consult,2017-04-10 12:38:16,Dr. Anna,CS-0434
+patient 63,Medicine,2017-04-10 15:05:55,Pharmacy,CS-0435
+patient 63,Final consult,2017-04-11 16:13:50,Dr. Ben,CS-0436
+patient 64,First consult,2017-04-03 15:58:35,Dr. Anna,CS-0437
+patient 64,Blood test,2017-04-03 17:05:40,Lab,CS-0438
+patient 64,Physical test,2017-04-04 13:14:10,Nurse Corey,CS-0439
+patient 64,X-ray scan,2017-04-06 12:22:58,Team 2,CS-0440
+patient 64,Second consult,2017-04-11 14:40:44,Dr. Anna,CS-0441
+patient 64,Surgery,2017-04-17 15:44:09,Dr. Rudy,CS-0442
+patient 64,Final consult,2017-04-20 10:09:25,Dr. Anna,CS-0443
+patient 65,First consult,2017-04-04 17:27:35,Dr. Bob,CS-0444
+patient 65,Physical test,2017-04-05 08:47:20,Nurse Jesse,CS-0445
+patient 65,X-ray scan,2017-04-06 08:29:12,Team 1,CS-0446
+patient 65,Blood test,2017-04-06 09:49:02,Lab,CS-0447
+patient 65,Second consult,2017-04-10 09:18:14,Dr. Bob,CS-0448
+patient 65,Medicine,2017-04-10 10:37:42,Pharmacy,CS-0449
+patient 65,Final consult,2017-04-11 08:57:53,Dr. Ben,CS-0450
+patient 66,First consult,2017-04-05 07:36:40,Dr. Anna,CS-0451
+patient 66,Blood test,2017-04-05 08:44:30,Lab,CS-0452
+patient 66,Physical test,2017-04-06 14:52:08,Nurse Jesse,CS-0453
+patient 66,X-ray scan,2017-04-06 16:01:42,Team 1,CS-0454
+patient 66,Second consult,2017-04-12 10:28:57,Dr. Bob,CS-0455
+patient 66,Medicine,2017-04-12 12:38:39,Pharmacy,CS-0456
+patient 66,Final consult,2017-04-14 14:03:32,Dr. Anna,CS-0457
+patient 67,First consult,2017-04-06 10:49:36,Dr. Anna,CS-0458
+patient 67,Physical test,2017-04-10 09:05:40,Nurse Jesse,CS-0459
+patient 67,Blood test,2017-04-10 09:44:17,Lab,CS-0460
+patient 67,X-ray scan,2017-04-10 15:10:51,Team 1,CS-0461
+patient 67,Second consult,2017-04-14 10:35:55,Dr. Anna,CS-0462
+patient 67,Medicine,2017-04-14 13:57:12,Pharmacy,CS-0463
+patient 67,Final consult,2017-04-17 13:00:11,Dr. Ben,CS-0464
+patient 68,First consult,2017-04-06 13:00:35,Dr. Anna,CS-0465
+patient 68,Physical test,2017-04-07 13:26:40,Nurse Corey,CS-0466
+patient 68,X-ray scan,2017-04-11 12:02:48,Team 2,CS-0467
+patient 68,Blood test,2017-04-11 13:03:03,Lab,CS-0468
+patient 68,Second consult,2017-04-11 15:13:29,Dr. Bob,CS-0469
+patient 68,Medicine,2017-04-11 16:14:59,Pharmacy,CS-0470
+patient 68,Final consult,2017-04-13 10:23:00,Dr. Ben,CS-0471
+patient 69,First consult,2017-04-07 16:25:52,Dr. Bob,CS-0472
+patient 69,X-ray scan,2017-04-13 12:27:18,Team 2,CS-0473
+patient 69,Physical test,2017-04-13 13:18:56,Nurse Jesse,CS-0474
+patient 69,Blood test,2017-04-13 13:55:40,Lab,CS-0475
+patient 69,Second consult,2017-04-14 16:16:24,Dr. Anna,CS-0476
+patient 69,Medicine,2017-04-17 10:40:26,Pharmacy,CS-0477
+patient 69,Final consult,2017-04-17 12:47:07,Dr. Ben,CS-0478
+patient 7,First consult,2017-01-12 17:58:50,Dr. Bob,CS-0049
+patient 7,Physical test,2017-01-13 11:18:57,Nurse Jesse,CS-0050
+patient 7,X-ray scan,2017-01-17 11:25:26,Team 1,CS-0051
+patient 7,Blood test,2017-01-17 12:24:28,Lab,CS-0052
+patient 7,Second consult,2017-01-18 10:45:19,Dr. Anna,CS-0053
+patient 7,Medicine,2017-01-18 12:48:13,Pharmacy,CS-0054
+patient 7,Final consult,2017-01-20 14:11:01,Dr. Anna,CS-0055
+patient 70,First consult,2017-04-10 09:39:16,Dr. Anna,CS-0479
+patient 70,X-ray scan,2017-04-14 08:56:27,Team 1,CS-0480
+patient 70,Blood test,2017-04-14 10:06:16,Lab,CS-0481
+patient 70,Physical test,2017-04-14 10:40:59,Nurse Jesse,CS-0482
+patient 70,Second consult,2017-04-14 14:44:23,Dr. Bob,CS-0483
+patient 70,Medicine,2017-04-17 09:06:45,Pharmacy,CS-0484
+patient 70,Final consult,2017-04-18 09:31:56,Dr. Ben,CS-0485
+patient 71,First consult,2017-04-10 16:07:38,Dr. Anna,CS-0486
+patient 71,X-ray scan,2017-04-14 13:26:27,Team 1,CS-0487
+patient 71,Blood test,2017-04-14 13:58:12,Lab,CS-0488
+patient 71,Physical test,2017-04-14 14:07:20,Nurse Corey,CS-0489
+patient 71,Second consult,2017-04-19 09:36:27,Dr. Anna,CS-0490
+patient 71,Medicine,2017-04-19 11:01:49,Pharmacy,CS-0491
+patient 71,Final consult,2017-04-20 15:26:01,Dr. Anna,CS-0492
+patient 72,First consult,2017-04-12 15:24:05,Dr. Anna,CS-0493
+patient 72,Blood test,2017-04-12 16:53:23,Lab,CS-0494
+patient 72,X-ray scan,2017-04-19 13:28:47,Team 1,CS-0495
+patient 72,Physical test,2017-04-19 13:32:15,Nurse Corey,CS-0496
+patient 72,Second consult,2017-04-25 10:47:51,Dr. Anna,CS-0497
+patient 72,Medicine,2017-04-25 13:57:41,Pharmacy,CS-0498
+patient 72,Final consult,2017-04-26 09:11:57,Dr. Anna,CS-0499
+patient 73,First consult,2017-04-13 14:27:05,Dr. Bob,CS-0500
+patient 73,Physical test,2017-04-17 08:28:27,Nurse Jesse,CS-0501
+patient 73,Blood test,2017-04-17 09:49:53,Lab,CS-0502
+patient 73,X-ray scan,2017-04-18 10:39:47,Team 2,CS-0503
+patient 73,Second consult,2017-04-19 16:54:24,Dr. Anna,CS-0504
+patient 73,Medicine,2017-04-20 09:01:26,Pharmacy,CS-0505
+patient 73,Final consult,2017-04-24 13:17:24,Dr. Ben,CS-0506
+patient 74,First consult,2017-04-17 12:47:57,Dr. Anna,CS-0507
+patient 74,Physical test,2017-04-19 10:03:09,Nurse Jesse,CS-0508
+patient 74,Blood test,2017-04-19 11:15:41,Lab,CS-0509
+patient 74,X-ray scan,2017-04-21 12:51:43,Team 2,CS-0510
+patient 74,Second consult,2017-04-25 11:58:24,Dr. Bob,CS-0511
+patient 74,Medicine,2017-04-25 14:22:28,Pharmacy,CS-0512
+patient 74,Final consult,2017-04-26 08:50:55,Dr. Anna,CS-0513
+patient 75,First consult,2017-04-18 15:51:31,Dr. Bob,CS-0514
+patient 75,Blood test,2017-04-18 17:03:08,Lab,CS-0515
+patient 75,Physical test,2017-04-19 17:19:04,Nurse Jesse,CS-0516
+patient 75,X-ray scan,2017-04-20 13:09:54,Team 2,CS-0517
+patient 75,Second consult,2017-04-21 11:20:06,Dr. Bob,CS-0518
+patient 75,Medicine,2017-04-21 12:40:54,Pharmacy,CS-0519
+patient 75,Final consult,2017-04-25 15:04:02,Dr. Anna,CS-0520
+patient 76,First consult,2017-04-19 10:52:43,Dr. Bob,CS-0521
+patient 76,Blood test,2017-04-19 12:21:40,Lab,CS-0522
+patient 76,X-ray scan,2017-04-19 14:05:24,Team 1,CS-0523
+patient 76,Physical test,2017-04-19 14:40:28,Nurse Corey,CS-0524
+patient 76,Second consult,2017-04-19 15:59:10,Dr. Anna,CS-0525
+patient 76,Medicine,2017-04-19 17:14:14,Pharmacy,CS-0526
+patient 76,Final consult,2017-04-20 12:26:47,Dr. Ben,CS-0527
+patient 77,First consult,2017-04-19 14:08:33,Dr. Anna,CS-0528
+patient 77,Blood test,2017-04-19 15:08:42,Lab,CS-0529
+patient 77,X-ray scan,2017-04-24 14:28:47,Team 2,CS-0530
+patient 77,Physical test,2017-04-24 15:49:05,Nurse Jesse,CS-0531
+patient 77,Second consult,2017-04-26 16:11:56,Dr. Anna,CS-0532
+patient 77,Medicine,2017-04-27 09:41:01,Pharmacy,CS-0533
+patient 77,Final consult,2017-04-28 14:55:23,Dr. Anna,CS-0534
+patient 78,First consult,2017-04-20 14:27:40,Dr. Bob,CS-0535
+patient 78,Physical test,2017-04-24 09:49:46,Nurse Corey,CS-0536
+patient 78,X-ray scan,2017-04-24 10:40:46,Team 2,CS-0537
+patient 78,Blood test,2017-04-24 10:59:40,Lab,CS-0538
+patient 78,Second consult,2017-04-27 10:15:18,Dr. Bob,CS-0539
+patient 78,Surgery,2017-05-03 16:22:39,Dr. Rudy,CS-0540
+patient 78,Final consult,2017-05-05 09:45:51,Dr. Anna,CS-0541
+patient 79,First consult,2017-04-21 13:41:51,Dr. Bob,CS-0542
+patient 79,Blood test,2017-04-21 14:42:00,Lab,CS-0543
+patient 79,X-ray scan,2017-04-27 15:05:45,Team 1,CS-0544
+patient 79,Physical test,2017-04-27 15:39:25,Nurse Jesse,CS-0545
+patient 79,Second consult,2017-05-01 12:02:01,Dr. Bob,CS-0546
+patient 79,Medicine,2017-05-01 15:24:50,Pharmacy,CS-0547
+patient 79,Final consult,2017-05-03 10:49:42,Dr. Ben,CS-0548
+patient 8,First consult,2017-01-13 13:24:15,Dr. Bob,CS-0056
+patient 8,X-ray scan,2017-01-17 15:27:35,Team 1,CS-0057
+patient 8,Blood test,2017-01-17 16:10:55,Lab,CS-0058
+patient 8,Physical test,2017-01-17 16:21:03,Nurse Corey,CS-0059
+patient 8,Second consult,2017-01-18 14:37:25,Dr. Anna,CS-0060
+patient 8,Medicine,2017-01-19 08:47:08,Pharmacy,CS-0061
+patient 8,Final consult,2017-01-23 09:07:36,Dr. Ben,CS-0062
+patient 80,First consult,2017-04-21 15:10:39,Dr. Bob,CS-0549
+patient 80,X-ray scan,2017-04-27 14:39:13,Team 2,CS-0550
+patient 80,Physical test,2017-04-27 15:10:26,Nurse Corey,CS-0551
+patient 80,Blood test,2017-04-27 15:55:35,Lab,CS-0552
+patient 80,Second consult,2017-04-28 13:14:54,Dr. Bob,CS-0553
+patient 80,Medicine,2017-04-28 16:17:29,Pharmacy,CS-0554
+patient 80,Final consult,2017-05-01 13:19:23,Dr. Anna,CS-0555
+patient 81,First consult,2017-04-25 10:28:13,Dr. Anna,CS-0556
+patient 81,Blood test,2017-04-25 11:57:57,Lab,CS-0557
+patient 81,X-ray scan,2017-04-26 10:44:51,Team 2,CS-0558
+patient 81,Physical test,2017-04-26 10:53:47,Nurse Jesse,CS-0559
+patient 81,Second consult,2017-04-28 09:55:38,Dr. Bob,CS-0560
+patient 81,Medicine,2017-04-28 12:07:52,Pharmacy,CS-0561
+patient 81,Final consult,2017-05-01 13:37:20,Dr. Ben,CS-0562
+patient 82,First consult,2017-04-25 13:36:18,Dr. Anna,CS-0563
+patient 82,X-ray scan,2017-04-26 11:42:00,Team 2,CS-0564
+patient 82,Physical test,2017-04-26 14:01:00,Nurse Corey,CS-0565
+patient 82,Blood test,2017-04-26 15:00:04,Lab,CS-0566
+patient 82,Second consult,2017-05-01 13:02:09,Dr. Bob,CS-0567
+patient 82,Medicine,2017-05-01 14:19:59,Pharmacy,CS-0568
+patient 82,Final consult,2017-05-02 15:28:53,Dr. Ben,CS-0569
+patient 83,First consult,2017-04-25 15:36:24,Dr. Bob,CS-0570
+patient 83,X-ray scan,2017-05-01 16:42:06,Team 1,CS-0571
+patient 83,Blood test,2017-05-01 18:01:47,Lab,CS-0572
+patient 83,Physical test,2017-05-02 10:00:43,Nurse Jesse,CS-0573
+patient 83,Second consult,2017-05-05 10:13:37,Dr. Bob,CS-0574
+patient 83,Surgery,2017-05-10 16:13:37,Dr. Charlie,CS-0575
+patient 83,Final consult,2017-05-12 13:24:42,Dr. Anna,CS-0576
+patient 84,First consult,2017-04-27 13:43:32,Dr. Bob,CS-0577
+patient 84,Blood test,2017-04-27 14:45:42,Lab,CS-0578
+patient 84,X-ray scan,2017-05-03 09:50:47,Team 1,CS-0579
+patient 84,Physical test,2017-05-03 10:37:58,Nurse Corey,CS-0580
+patient 84,Second consult,2017-05-08 10:06:31,Dr. Anna,CS-0581
+patient 84,Medicine,2017-05-08 13:16:21,Pharmacy,CS-0582
+patient 84,Final consult,2017-05-09 16:37:13,Dr. Anna,CS-0583
+patient 85,First consult,2017-04-28 16:09:52,Dr. Bob,CS-0584
+patient 85,Physical test,2017-05-01 10:38:56,Nurse Jesse,CS-0585
+patient 85,Blood test,2017-05-01 10:53:47,Lab,CS-0586
+patient 85,X-ray scan,2017-05-03 15:18:16,Team 2,CS-0587
+patient 85,Second consult,2017-05-05 14:36:18,Dr. Anna,CS-0588
+patient 85,Medicine,2017-05-05 15:54:55,Pharmacy,CS-0589
+patient 85,Final consult,2017-05-10 12:07:20,Dr. Ben,CS-0590
+patient 86,First consult,2017-05-02 12:31:11,Dr. Anna,CS-0591
+patient 86,Physical test,2017-05-02 13:34:17,Nurse Jesse,CS-0592
+patient 86,X-ray scan,2017-05-08 13:49:03,Team 1,CS-0593
+patient 86,Blood test,2017-05-08 14:13:54,Lab,CS-0594
+patient 86,Second consult,2017-05-10 11:18:45,Dr. Anna,CS-0595
+patient 86,Medicine,2017-05-10 14:30:01,Pharmacy,CS-0596
+patient 86,Final consult,2017-05-12 10:35:21,Dr. Anna,CS-0597
+patient 87,First consult,2017-05-04 10:56:40,Dr. Anna,CS-0598
+patient 87,Blood test,2017-05-04 11:57:08,Lab,CS-0599
+patient 87,Physical test,2017-05-05 13:24:09,Nurse Jesse,CS-0600
+patient 87,X-ray scan,2017-05-11 09:09:09,Team 2,CS-0601
+patient 87,Second consult,2017-05-12 15:32:14,Dr. Bob,CS-0602
+patient 87,Surgery,2017-05-17 15:01:26,Dr. Charlie,CS-0603
+patient 87,Final consult,2017-05-19 16:11:27,Dr. Ben,CS-0604
+patient 88,First consult,2017-05-04 16:00:47,Dr. Anna,CS-0605
+patient 88,Physical test,2017-05-08 11:05:40,Nurse Jesse,CS-0606
+patient 88,X-ray scan,2017-05-08 11:36:34,Team 1,CS-0607
+patient 88,Blood test,2017-05-08 12:03:36,Lab,CS-0608
+patient 88,Second consult,2017-05-09 10:24:43,Dr. Anna,CS-0609
+patient 88,Medicine,2017-05-09 12:32:53,Pharmacy,CS-0610
+patient 88,Final consult,2017-05-10 12:48:31,Dr. Anna,CS-0611
+patient 89,First consult,2017-05-05 11:08:34,Dr. Anna,CS-0612
+patient 89,X-ray scan,2017-05-09 16:37:55,Team 1,CS-0613
+patient 89,Blood test,2017-05-09 17:23:35,Lab,CS-0614
+patient 89,Physical test,2017-05-09 17:28:50,Nurse Corey,CS-0615
+patient 89,Second consult,2017-05-10 14:32:15,Dr. Bob,CS-0616
+patient 89,Medicine,2017-05-11 08:38:50,Pharmacy,CS-0617
+patient 89,Final consult,2017-05-15 14:07:55,Dr. Anna,CS-0618
+patient 9,First consult,2017-01-13 16:49:16,Dr. Bob,CS-0063
+patient 9,Physical test,2017-01-17 15:55:15,Nurse Jesse,CS-0064
+patient 9,Blood test,2017-01-17 16:51:57,Lab,CS-0065
+patient 9,Second consult,2017-01-19 15:01:50,Dr. Anna,CS-0066
+patient 9,Surgery,2017-01-23 15:30:58,Dr. Rudy,CS-0067
+patient 9,Final consult,2017-01-24 10:52:07,Dr. Ben,CS-0068
+patient 90,First consult,2017-05-08 15:30:08,Dr. Anna,CS-0619
+patient 90,Physical test,2017-05-10 10:38:55,Nurse Jesse,CS-0620
+patient 90,Blood test,2017-05-10 10:41:06,Lab,CS-0621
+patient 90,X-ray scan,2017-05-10 11:55:41,Team 2,CS-0622
+patient 90,Second consult,2017-05-11 14:03:43,Dr. Bob,CS-0623
+patient 90,Medicine,2017-05-11 15:15:44,Pharmacy,CS-0624
+patient 90,Final consult,2017-05-11 16:34:28,Dr. Ben,CS-0625
+patient 91,First consult,2017-05-09 12:43:12,Dr. Anna,CS-0626
+patient 91,Blood test,2017-05-09 13:58:10,Lab,CS-0627
+patient 91,Physical test,2017-05-09 14:11:16,Nurse Jesse,CS-0628
+patient 91,X-ray scan,2017-05-15 14:05:24,Team 1,CS-0629
+patient 91,Second consult,2017-05-18 11:20:32,Dr. Anna,CS-0630
+patient 91,Medicine,2017-05-18 14:40:24,Pharmacy,CS-0631
+patient 91,Final consult,2017-05-19 14:52:21,Dr. Ben,CS-0632
+patient 92,First consult,2017-05-09 16:07:10,Dr. Anna,CS-0633
+patient 92,Physical test,2017-05-11 11:09:15,Nurse Jesse,CS-0634
+patient 92,X-ray scan,2017-05-15 08:08:25,Team 2,CS-0635
+patient 92,Blood test,2017-05-15 10:11:50,Lab,CS-0636
+patient 92,Second consult,2017-05-18 16:27:32,Dr. Anna,CS-0637
+patient 92,Medicine,2017-05-19 08:36:50,Pharmacy,CS-0638
+patient 92,Final consult,2017-05-22 15:37:59,Dr. Anna,CS-0639
+patient 93,First consult,2017-05-10 16:26:26,Dr. Anna,CS-0640
+patient 93,Physical test,2017-05-11 12:28:17,Nurse Jesse,CS-0641
+patient 93,X-ray scan,2017-05-12 08:51:36,Team 1,CS-0642
+patient 93,Blood test,2017-05-12 09:56:41,Lab,CS-0643
+patient 93,Second consult,2017-05-17 14:06:14,Dr. Bob,CS-0644
+patient 93,Medicine,2017-05-17 15:25:14,Pharmacy,CS-0645
+patient 93,Final consult,2017-05-22 09:33:48,Dr. Ben,CS-0646
+patient 94,First consult,2017-05-12 12:50:53,Dr. Anna,CS-0647
+patient 94,Blood test,2017-05-12 13:51:31,Lab,CS-0648
+patient 94,Physical test,2017-05-12 13:53:01,Nurse Corey,CS-0649
+patient 94,X-ray scan,2017-05-18 10:20:19,Team 1,CS-0650
+patient 94,Second consult,2017-05-22 08:36:27,Dr. Anna,CS-0651
+patient 94,Surgery,2017-05-26 12:50:41,Dr. Rudy,CS-0652
+patient 94,Final consult,2017-05-29 09:11:38,Dr. Ben,CS-0653
+patient 95,First consult,2017-05-15 09:15:08,Dr. Anna,CS-0654
+patient 95,Blood test,2017-05-15 10:22:25,Lab,CS-0655
+patient 95,Physical test,2017-05-15 14:36:18,Nurse Jesse,CS-0656
+patient 95,Second consult,2017-05-18 13:03:30,Dr. Bob,CS-0657
+patient 95,Surgery,2017-05-23 14:14:00,Dr. Rudy,CS-0658
+patient 95,Final consult,2017-05-26 10:19:34,Dr. Anna,CS-0659
+patient 96,First consult,2017-05-15 10:31:45,Dr. Bob,CS-0660
+patient 96,Blood test,2017-05-15 11:40:18,Lab,CS-0661
+patient 96,Physical test,2017-05-16 14:49:01,Nurse Corey,CS-0662
+patient 96,X-ray scan,2017-05-18 14:46:55,Team 2,CS-0663
+patient 96,Second consult,2017-05-23 11:58:28,Dr. Bob,CS-0664
+patient 96,Medicine,2017-05-23 13:25:13,Pharmacy,CS-0665
+patient 96,Final consult,2017-05-24 16:38:21,Dr. Anna,CS-0666
+patient 97,First consult,2017-05-17 08:44:01,Dr. Bob,CS-0667
+patient 97,X-ray scan,2017-05-17 16:12:44,Team 1,CS-0668
+patient 97,Physical test,2017-05-18 12:53:49,Nurse Corey,CS-0669
+patient 97,Blood test,2017-05-18 13:55:10,Lab,CS-0670
+patient 97,Second consult,2017-05-19 14:00:51,Dr. Bob,CS-0671
+patient 97,Medicine,2017-05-19 16:25:51,Pharmacy,CS-0672
+patient 97,Second consult,2017-05-20 14:00:51,Dr. Bob,CS-0689
+patient 97,Final consult,2017-05-22 14:37:56,Dr. Anna,CS-0673
+patient 98,First consult,2017-05-15 10:56:48,Dr. Anna,CS-0690
+patient 98,First consult,2017-05-17 10:56:48,Dr. Anna,CS-0674
+patient 98,X-ray scan,2017-05-23 13:59:10,Team 2,CS-0675
+patient 98,Physical test,2017-05-23 14:37:42,Nurse Corey,CS-0676
+patient 98,Blood test,2017-05-23 15:46:01,Lab,CS-0677
+patient 98,Second consult,2017-05-26 11:53:12,Dr. Anna,CS-0678
+patient 98,Surgery,2017-05-30 14:13:17,Dr. Alex,CS-0679
+patient 98,Final consult,2017-05-31 14:16:13,Dr. Ben,CS-0680
+patient 99,First consult,2017-05-18 11:57:11,Dr. Bob,CS-0681
+patient 99,Blood test,2017-05-18 13:13:44,Lab,CS-0682
+patient 99,X-ray scan,2017-05-25 11:03:27,Team 2,CS-0683
+patient 99,Physical test,2017-05-25 11:55:24,Nurse Corey,CS-0684
+patient 99,Second consult,2017-05-29 15:12:39,Dr. Anna,CS-0685
+patient 99,Medicine,2017-05-29 16:17:13,Pharmacy,CS-0686
+patient 99,Final consult,2017-05-31 12:46:43,Dr. Anna,CS-0687
