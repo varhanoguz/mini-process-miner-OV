@@ -1,0 +1,40 @@
+<!doctype html><html lang="tr"><meta charset="utf-8">
+<style>
+body{margin:0;font:13px system-ui;color:#32536d}
+main{border:1px solid #dbe5ed;border-radius:14px;overflow:hidden;position:relative;height:438px;
+background:radial-gradient(#dce7ef .85px,transparent 1px) 0 0/16px 16px,#fbfdff;touch-action:none;cursor:grab}
+main:active{cursor:grabbing}
+img{position:absolute;inset:6%;width:88%;height:88%;pointer-events:none;user-select:none}
+nav{display:flex;align-items:center;gap:5px;position:absolute;bottom:12px;right:12px;background:white;
+border:1px solid #dbe5ed;border-radius:10px;padding:4px;box-shadow:0 4px 12px #21477710;cursor:auto}
+button{border:0;border-radius:6px;background:#eff5f8;color:#163451;font:bold 16px system-ui;min-width:32px;height:30px;cursor:pointer}
+button:hover{background:#ccf3ea}output{text-align:center;width:50px}
+</style>
+<main><img src="data:image/svg+xml;base64,GRAPH_DATA" alt="Süreç haritası">
+<nav><button aria-label="Uzaklaştır" id="minus">−</button><output>100%</output><button aria-label="Yakınlaştır" id="plus">+</button>
+<button aria-label="Sığdır" id="fit">⤢</button></nav></main>
+<script>
+const panel=document.querySelector('main'), img=document.querySelector('img')
+let x=0,y=0,k=1,drag
+function draw(){
+ img.style.transform='translate('+x+'px,'+y+'px) scale('+k+')'
+ document.querySelector('output').value=Math.round(k*100)+'%'
+}
+function zoom(q,dx=0,dy=0){
+ const next=Math.min(20,Math.max(.25,k*q))
+ x=dx+(x-dx)*next/k; y=dy+(y-dy)*next/k; k=next; draw()
+}
+document.querySelector('#minus').onclick=()=>zoom(.8)
+document.querySelector('#plus').onclick=()=>zoom(1.25)
+document.querySelector('#fit').onclick=()=>{x=y=0;k=1;draw()}
+panel.onpointerdown=e=>{
+ if(e.target!==panel)return
+ panel.setPointerCapture(e.pointerId);drag=[e.clientX-x,e.clientY-y]
+}
+panel.onpointermove=e=>{if(drag){x=e.clientX-drag[0];y=e.clientY-drag[1];draw()}}
+panel.onlostpointercapture=()=>drag=null
+panel.onwheel=e=>{
+ if(!e.ctrlKey)return
+ e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-panel.clientWidth/2,e.clientY-panel.clientHeight/2)
+}
+</script></html>

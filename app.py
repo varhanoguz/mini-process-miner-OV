@@ -1,422 +1,198 @@
-import csv
-import streamlit as st
-import shutil
-import importlib
+import base64
+from io import BytesIO
+from pathlib import Path
+
 import pandas as pd
+import streamlit as st
+import streamlit.components.v1 as components
 
-# ----------------------------
-# Config
-# ----------------------------
-st.set_page_config(page_title="Mini Process Miner", layout="wide")
-DEBUG = True  # set to False to hide the env checks from users
+from graphs import discover, observed
+from mining import (ACT, CASE, TIME, cases, connections, demo, duration, filter_events,
+                    grouped, prepare, read_log)
 
-# Optional: quick environment/dependency check
-if DEBUG:
-    st.write("Python OK. Checking deps…")
-    st.write("pm4py import:", bool(importlib.util.find_spec("pm4py")))
-    st.write("graphviz (pip) import:", bool(importlib.util.find_spec("graphviz")))
-    st.write("dot in PATH:", shutil.which("dot"))
-
-# ----------------------------
-# Page setup
-# ----------------------------
-st.title("Mini Process Miner (vibe-coded)")
-
-# Uploader with clear instructions
-uploaded = st.file_uploader(
-    "Upload your event log (CSV)",
-    type=["csv"],
-    help="Use EXACT headers (lowercase): required → case_id, activity, timestamp; optional → column1, column2, column3."
-)
-
-st.caption(
-    "**Required columns:** case_id, activity, timestamp  •  "
-    "**Optional:** column1, column2, column3 (e.g., resource, team, location)  •  "
-    "Need a sample dataset? [Download a test CSV here](https://drive.google.com/drive/folders/1q0iqn5_FFz4EttLDl0zR09RQ3z4JsdDR)  •  "
-    "**Disclaimer:** This demo tool offers no guarantees regarding data security or accuracy; use at your own risk.  •  "
-    "Created by Dennis Arrindell, powered by [PM4Py](https://pm4py.fit.fraunhofer.de/), and 100% vibe-coded with ChatGPT."
-)
+st.set_page_config(page_title="OV · Process Studio", layout="wide")
+st.markdown("""
+<style>
+.block-container{padding-top:3.6rem;max-width:1600px}
+[data-testid="stMetric"]{padding:14px 18px;background:#f4f8fc;border:1px solid #e3ecf3;border-radius:14px}
+[data-testid="stMetricValue"]{font-weight:650;letter-spacing:-.04em}
+[data-testid="stSidebar"] .block-container{padding-top:2rem}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;letter-spacing:-.6px}
+.logo{background:#103553;color:white;border-radius:12px;padding:9px 10px;font-size:18px}
+.logo b{color:#57e4c0}
+.eyebrow{color:#00796d;font-size:11px;letter-spacing:2px;font-weight:bold}
+</style>
+<div class="brand"><span class="logo">O<b>V</b></span><div>
+<div class="eyebrow">PROCESS MINING</div>Süreç stüdyosu</div></div>
+""", unsafe_allow_html=True)
 
 
-# ----------------------------
-# Helpers
-# ----------------------------
-def ensure_parsed(df: pd.DataFrame) -> pd.DataFrame:
-    """Normalize columns and parse timestamp."""
-    df = df.copy()
-    df.columns = [c.strip().lower() for c in df.columns]
-    df["timestamp"] = pd.to_datetime(df["timestamp"], errors="coerce")
-    df = df.dropna(subset=["timestamp"])
-    return df
+def pick_column(title, aliases, fallback):
+    options = raw.columns.tolist()
+    idx = next((i for i, name in enumerate(options) if name.lower().strip() in aliases), fallback)
+    return st.selectbox(title, options, index=idx)
 
-def compute_ordered(df: pd.DataFrame) -> pd.DataFrame:
-    return df.sort_values(["case_id", "timestamp"])
 
-def apply_case_level_exclusion(df: pd.DataFrame, activities_to_drop: list) -> pd.DataFrame:
-    """Remove entire cases that contain any of the selected activities."""
-    if not activities_to_drop:
-        return df
-    cases_with_forbidden = df.loc[df["activity"].isin(activities_to_drop), "case_id"].unique()
-    return df.loc[~df["case_id"].isin(cases_with_forbidden)].copy()
+def csv_data(frame):
+    safe = frame.copy()
+    for name in safe.select_dtypes(include="object"):
+        safe[name] = safe[name].map(protect)
+    return safe.rename(columns=protect).to_csv(index=False).encode("utf-8-sig")
 
-def apply_event_level_exclusion(df: pd.DataFrame, activities_to_remove: list) -> pd.DataFrame:
-    """Remove only those activity events, keep the rest of the case."""
-    if not activities_to_remove:
-        return df
-    out = df.loc[~df["activity"].isin(activities_to_remove)].copy()
-    valid_cases = out["case_id"].value_counts()
-    keep_cases = valid_cases[valid_cases > 0].index
-    return out.loc[out["case_id"].isin(keep_cases)].copy()
 
-def apply_activity_threshold(df: pd.DataFrame, min_freq: int) -> pd.DataFrame:
-    """Drop events whose activity total frequency < min_freq."""
-    if min_freq <= 1 or df.empty:
-        return df
-    counts = df["activity"].value_counts()
-    keep_acts = counts[counts >= min_freq].index
-    return df.loc[df["activity"].isin(keep_acts)].copy()
+def protect(value):
+    if isinstance(value, str) and value.lstrip().startswith(("=", "+", "-", "@")):
+        return "'" + value
+    return value
 
-def build_edges(ordered_df: pd.DataFrame) -> pd.DataFrame:
-    """Build directly-follows edges with counts."""
-    if ordered_df.empty:
-        return pd.DataFrame(columns=["edge", "count"])
-    tmp = ordered_df.copy()
-    tmp["next_activity"] = tmp.groupby("case_id")["activity"].shift(-1)
-    edges = tmp.dropna(subset=["next_activity"])[["activity", "next_activity"]]
-    if edges.empty:
-        return pd.DataFrame(columns=["edge", "count"])
-    edges["edge"] = edges["activity"] + " → " + edges["next_activity"]
-    edge_counts = edges["edge"].value_counts().rename_axis("edge").reset_index(name="count")
-    return edge_counts
 
-def apply_optional_column_includes(df: pd.DataFrame, colname: str, selected: list) -> pd.DataFrame:
-    """If selections provided for a column, keep only rows where column ∈ selected."""
-    if colname in df.columns and selected:
-        return df[df[colname].astype(str).isin([str(x) for x in selected])]
-    return df
+def table(frame):
+    st.dataframe(frame, hide_index=True, use_container_width=True)
 
-# ----------------------------
-# Main
-# ----------------------------
-if uploaded:
-    try:
-        header = uploaded.readline().decode("utf-8-sig")
-        uploaded.seek(0)
-        delimiter = csv.Sniffer().sniff(header, delimiters=",;\t").delimiter
-        raw_df = pd.read_csv(
-            uploaded, sep=delimiter, encoding="utf-8-sig", dtype=str,
-            skipinitialspace=True, keep_default_na=False,
-        )
-    except (UnicodeError, csv.Error, pd.errors.ParserError, pd.errors.EmptyDataError):
-        st.error("Use a UTF-8 CSV with a comma, semicolon or tab separator and consistent columns.")
-        st.stop()
 
-    # Validate columns early (we normalize to lowercase)
-    required = {"case_id", "activity", "timestamp"}
-    if not required.issubset(set([c.strip().lower() for c in raw_df.columns])):
-        st.error("CSV must include required columns: case_id, activity, timestamp. Optional: column1, column2, column3.")
-        st.stop()
-
-    raw_df.columns = raw_df.columns.str.strip().str.lower()
-    if raw_df.columns.has_duplicates:
-        st.error("Use distinct column names.")
-        st.stop()
-    if raw_df["case_id"].is_unique and len(raw_df) > 1:
-        case_key = st.selectbox("Case identifier", ["case_id"] + [
-            name for name in raw_df.columns if name not in required
-        ])
-        if case_key != "case_id":
-            raw_df["case_id"] = raw_df[case_key]
-        else:
-            st.warning("Each case_id occurs once. Choose a shared case identifier to see transitions.")
-    for name in required:
-        raw_df[name] = raw_df[name].str.strip()
-    df = ensure_parsed(raw_df)
-    df = df.loc[df["case_id"].ne("") & df["activity"].ne("")]
-    if df.empty:
-        st.error("No valid events. Check case identifiers, activities and timestamps.")
-        st.stop()
-    if len(df) < len(raw_df):
-        st.warning(f"Skipped {len(raw_df) - len(df)} incomplete or invalid events.")
-
-    # ----------------------------
-    # Sidebar filters (case/event + optional column1/2/3) FIRST
-    # ----------------------------
-    st.sidebar.header("Filters")
-
-    # Optional extra columns (exact names after normalization): column1, column2, column3
-    extra_cols_present = [c for c in ["column1", "column2", "column3"] if c in df.columns]
-
-    # Case-level exclusion
-    all_activities = sorted(df["activity"].astype(str).unique().tolist())
-    case_exclude = st.sidebar.multiselect(
-        "Remove all CASES containing these activities",
-        options=all_activities,
-        help="If a case contains one of these activities, the entire case is removed."
-    )
-
-    # Event-level exclusion
-    event_exclude = st.sidebar.multiselect(
-        "Remove only EVENTS with these activities (keep cases)",
-        options=all_activities,
-        help="Events with these activities are dropped, but the case remains if other events exist."
-    )
-
-    # Optional include filters for extra columns
-    if extra_cols_present:
-        st.sidebar.markdown("---")
-        st.sidebar.subheader("Optional column filters")
-        selections = {}
-        for col in extra_cols_present:
-            options = sorted(df[col].dropna().astype(str).unique().tolist())
-            selections[col] = st.sidebar.multiselect(
-                f"Include only {col} values",
-                options=options,
-                help=f"Leave empty to include all {col} values."
-            )
+with st.sidebar:
+    st.subheader("Veri kaynağı")
+    upload = st.file_uploader("Olay kaydı yükle", type=["csv", "xlsx"])
+    if upload is None:
+        raw = demo()
+        st.caption("Örnek veri · Mühendislik değişiklik talepleri")
+        st.download_button("Örnek CSV indir", csv_data(raw), "ornek.csv", "text/csv")
     else:
-        selections = {}
-
-    # Apply case/event filters
-    df_filt = apply_case_level_exclusion(df, case_exclude)
-    df_filt = apply_event_level_exclusion(df_filt, event_exclude)
-
-    # Apply optional column includes
-    for col, sel in selections.items():
-        df_filt = apply_optional_column_includes(df_filt, col, sel)
-
-    if df_filt.empty:
-        st.warning("All data filtered out. Adjust filters to see results.")
+        try:
+            data = upload.getvalue()
+            sheet = None
+            if upload.name.lower().endswith(".xlsx"):
+                with pd.ExcelFile(BytesIO(data), engine="openpyxl") as book:
+                    sheet = st.selectbox("Excel sayfası", book.sheet_names)
+            raw = read_log(data, sheet)
+        except Exception as exc:
+            st.error(f"Dosya okunamadı. Başlıkları, ayırıcıyı ve dosya biçimini kontrol edin. {exc}")
+            st.stop()
+    if len(raw.columns) < 3:
+        st.error("Vaka, aktivite ve zaman için en az üç sütun gerekli.")
         st.stop()
-
-    ordered = compute_ordered(df_filt)
-
-    # ----------------------------
-    # Sidebar sliders (activity & connection thresholds)
-    # ----------------------------
-    act_counts_for_slider = ordered["activity"].value_counts()
-    max_act_allowed = int(act_counts_for_slider.max()) if not act_counts_for_slider.empty else 1
-    if max_act_allowed < 1:
-        max_act_allowed = 1
-
-    apply_act_thresh_to_model = st.sidebar.checkbox(
-        "Apply activity frequency threshold to the model",
-        value=True,
-        help="If enabled, activities below the threshold are removed before discovery/visualization."
-    )
-    min_act = st.sidebar.slider(
-        "Min activity frequency to KEEP",
-        min_value=1, max_value=max_act_allowed, value=1,
-        help="Drops activities whose total frequency is below this value (if enabled above)."
-    ) if max_act_allowed > 1 else 1
-
-    # Create df_model after activity slider decision
-    if apply_act_thresh_to_model:
-        df_model = apply_activity_threshold(ordered, min_act)
-    else:
-        df_model = ordered
-
-    df_model = compute_ordered(df_model)
-    if df_model.empty:
-        st.warning("All events dropped by the activity frequency threshold. Lower the threshold.")
+    with st.expander("Sütun eşleştirme", expanded=upload is not None):
+        mapping = [
+            pick_column("Vaka kimliği", [CASE, "case id", "case:concept:name", "vaka", "case"], 0),
+            pick_column("Aktivite", [ACT, "concept:name", "aktivite", "event"], 1),
+            pick_column("Zaman damgası", [TIME, "time:timestamp", "tarih", "date", "time"], 2),
+        ]
+        day_first = st.checkbox("Belirsiz tarihlerde önce gün", True)
+        st.caption("ISO tarihleri yıl-ay-gün olarak okunur. Saat dilimi UTC.")
+    try:
+        log, extras = prepare(raw, mapping, day_first)
+    except ValueError as exc:
+        st.error(str(exc))
         st.stop()
+    if len(raw) != len(log):
+        st.warning(f"{len(raw)-len(log)} satır eksik alan veya geçersiz tarih nedeniyle atlandı.")
+    if log.empty:
+        st.error("Geçerli olay bulunamadı. Sütun eşleştirmesini kontrol edin.")
+        st.stop()
+    st.divider()
+    st.subheader("Filtreler")
+    activities = sorted(log[ACT].unique())
+    exclude_cases = st.multiselect("Bu aktiviteleri içeren vakaları çıkar", activities)
+    ids = st.multiselect("Vaka kimliği seç", sorted(log[CASE].unique()))
+    include = st.multiselect("Gösterilecek aktiviteler", activities)
+    exclude = st.multiselect("Yalnızca bu olayları çıkar", activities)
+    bounds = (log[TIME].min().date(), log[TIME].max().date())
+    dates = st.date_input("Olay tarihleri", bounds, min_value=bounds[0], max_value=bounds[1])
+    attrs = {CASE: ids}
+    for col in st.multiselect("Ek alan filtreleri", list(extras), format_func=extras.get):
+        attrs[col] = st.multiselect(extras[col], sorted(log[col].unique()), key="filter_"+col,
+                                    format_func=lambda v: v or "(Boş)")
+    minimum = st.number_input("En az aktivite tekrarı", min_value=1, value=1)
+    st.caption("Boş seçim tüm değerleri kapsar. Olay filtreleri sonrasında geçişler yeniden hesaplanır.")
 
-    # Connection frequency slider (visual-only)
-    edge_counts_for_slider = build_edges(df_model)
-    max_edge_allowed = int(edge_counts_for_slider["count"].max()) if not edge_counts_for_slider.empty else 1
-    if max_edge_allowed < 1:
-        max_edge_allowed = 1
-    min_edge = st.sidebar.slider(
-        "Min connection frequency to SHOW",
-        min_value=1, max_value=max_edge_allowed, value=1,
-        help="Hides low-frequency connections in the Connections/DFG views (visual-only)."
-    ) if max_edge_allowed > 1 else 1
+view = filter_events(log, exclude_cases=exclude_cases, exclude_events=exclude, include=include,
+                     attributes=attrs, dates=dates if len(dates)==2 else None, minimum=minimum)
+if view.empty:
+    st.warning("Filtrelerle eşleşen olay yok. Soldaki seçimleri genişletin.")
+    st.stop()
 
-    st.sidebar.markdown("---")
-    st.sidebar.caption("Activity threshold may modify the model; connection threshold only affects visuals.")
+summary = cases(view)
+paths = summary.path.value_counts()
+with st.sidebar:
+    variant_ids = st.multiselect("Süreç varyantı", list(range(len(paths))),
+        format_func=lambda i: f"{paths.iloc[i]} vaka · {' → '.join(paths.index[i])}")
+if variant_ids:
+    summary = summary[summary.path.isin([paths.index[i] for i in variant_ids])]
+    view = view[view[CASE].isin(summary.index)]
+edges = connections(view)
+st.caption(f"{len(log):,} geçerli olayın %{len(view)/len(log):.1f} kadarı gösteriliyor · "
+           f"{view[TIME].min():%d.%m.%Y} – {view[TIME].max():%d.%m.%Y} UTC")
+for col, (title, value) in zip(st.columns(5), [
+    ("Vaka", len(summary)), ("Olay", len(view)), ("Aktivite", view[ACT].nunique()),
+    ("Varyant", summary.path.nunique()), ("Medyan vaka süresi", duration(summary.seconds.median()))
+]):
+    col.metric(title, value)
 
-    # ----------------------------
-    # Metrics
-    # ----------------------------
-    total_cases = df_model["case_id"].nunique()
-    total_events = len(df_model)
-    unique_acts = df_model["activity"].nunique()
-    c1, c2, c3 = st.columns(3)
-    c1.metric("Total cases", total_cases)
-    c2.metric("Total events", total_events)
-    c3.metric("Unique activities", unique_acts)
+if edges.empty:
+    st.info("Vaka başına tek olay var. Geçişleri görmek için ortak bir vaka kimliği seçin veya filtreleri genişletin.")
 
-    # ----------------------------
-    # Activity frequency (reflects min_act)
-    # ----------------------------
-    st.subheader("Activity frequency")
-    act_counts = df_model["activity"].value_counts().rename_axis("activity").reset_index(name="count")
+maps, groups, variants, details = st.tabs(["Süreç haritası", "Gruplar", "Varyantlar", "Olay kayıtları"])
+with maps:
+    mode = st.radio("Görünüm", ["DFG", "Petri Net", "Frequency", "Performance", "BPMN", "Process Tree"],
+                    horizontal=True, label_visibility="collapsed")
+    direct = mode in ("DFG", "Frequency", "Performance")
+    left, middle, right = st.columns([2, 2, 1])
+    direction = "TB" if left.checkbox("Dikey yerleşim") else "LR"
+    threshold, metric = 1, "mean"
+    if direct:
+        threshold = middle.number_input("En az geçiş sayısı", min_value=1, value=1)
+        if mode == "Performance":
+            metric = left.selectbox("Geçiş süresi", ["mean", "median", "maximum"],
+                format_func={"mean":"Ortalama", "median":"Medyan", "maximum":"Maksimum"}.get)
+    visible = edges[edges["count"] >= threshold]
+    captions = {
+        "DFG": "Oklar doğrudan ardışık olayları, sayılar geçiş adetlerini gösterir.",
+        "Frequency": "Kutular olay sayısını, ok kalınlığı geçiş sıklığını gösterir.",
+        "Performance": "Kalın turuncu oklar daha uzun geçişleri gösterir. Süre, ardışık zaman damgalarının farkıdır.",
+        "Petri Net": "Daireler yerleri, kutular geçişleri, koyu çubuklar sessiz geçişleri gösterir.",
+        "BPMN": "× alternatif akışları, + paralel akışları gösterir.",
+        "Process Tree": "→ sıra, × seçim, + paralellik, * döngü anlamına gelir.",
+    }
+    st.caption(captions[mode] + (" Kesikli çizgiler başlangıç ve bitiştir." if direct else
+                                " Inductive Miner ile keşfedilen model."))
+    if direct and len(visible) < len(edges):
+        st.caption(f"{len(edges)-len(visible)} geçiş türü yalnızca haritada gizlendi.")
     try:
-        from pyarrow import lib as arrow_lib
-    except (ImportError, OSError):
-        st.warning("PyArrow unavailable. Showing plain text tables without the bar chart.")
-        arrow_lib = None
+        graph = (observed(view, visible, mode, metric, direction) if direct
+                 else discover(view, mode, direction))
+        svg = graph.pipe(format="svg")
+        right.download_button("SVG indir", svg, f"{mode}.svg", "image/svg+xml")
+        template = Path(__file__).with_name("viewer.html").read_text(encoding="utf8")
+        components.html(template.replace("GRAPH_DATA", base64.b64encode(svg).decode()), height=444)
+    except Exception as exc:
+        st.error(f"Harita çizilemedi. Graphviz (dot) ve PM4Py kurulumunu kontrol edin. {exc}")
+    if not edges.empty:
+        st.markdown("#### Geçişler")
+        data = edges.copy()
+        for field in ("mean", "median", "maximum"):
+            data[field] = data[field].map(duration)
+        table(data.rename(columns={ACT:"Kaynak", "target":"Hedef", "count":"Geçiş", "cases":"Vaka",
+                                   "mean":"Ortalama", "median":"Medyan", "maximum":"En uzun"}))
+        st.download_button("Geçişleri indir · saniye", csv_data(edges), "gecisler.csv", "text/csv")
 
-    def show_table(frame, **kwargs):
-        if arrow_lib is None:
-            st.text(frame.head(100).to_string(index=False))
-            if len(frame) > 100:
-                st.caption("Showing the first 100 rows.")
-        else:
-            st.dataframe(frame, **kwargs)
+with groups:
+    dimensions = {ACT:"Aktivite", CASE:"Vaka", **extras}
+    field = st.selectbox("Gruplama alanı", list(dimensions), format_func=dimensions.get)
+    stats = grouped(view, field).reset_index()
+    st.caption("Vaka süresi her grup içinde ilk ve son olay arasındadır. Bir vaka birden fazla grupta sayılabilir.")
+    st.bar_chart(stats.head(20).set_index(field)[["events"]], color="#008579")
+    stats["median"] = stats["median"].map(duration)
+    table(stats.rename(columns={field:"Grup", "events":"Olay", "cases":"Vaka", "median":"Medyan süre"}))
 
-    show_table(act_counts[act_counts["count"] >= min_act], use_container_width=True)
-    if arrow_lib is not None:
-        st.bar_chart(act_counts.set_index("activity")["count"])
+with variants:
+    st.caption("Varyant seçerek tüm görünümleri daraltmak için soldaki Süreç varyantı filtresini kullanın.")
+    stats = summary.groupby("path").agg(n=("events","size"), med=("seconds","median")).sort_values("n", ascending=False)
+    table(pd.DataFrame({"Aktivite sırası":[" → ".join(p) for p in stats.index], "Vaka":stats.n.values,
+                        "Pay (%)":(100*stats.n.values/len(summary)).round(1), "Medyan süre":stats.med.map(duration).values}))
 
-    # ----------------------------
-    # Variants (quick & dirty)
-    # ----------------------------
-    try:
-        variants = (
-            df_model.groupby("case_id")["activity"]
-            .apply(lambda s: " → ".join(s))
-            .value_counts()
-        )
-        st.subheader("Top variants (quick & dirty)")
-        show_table(
-            variants.rename("count").reset_index().rename(columns={"index": "variant"}).head(20),
-            use_container_width=True
-        )
-    except Exception:
-        st.info("Could not compute variants; check your timestamp and activity values.")
+with details:
+    events = view.rename(columns={**dict(zip([CASE, ACT, TIME], mapping)), **extras})
+    st.download_button("Filtreli CSV indir", csv_data(events), "olaylar.csv", "text/csv")
+    table(events)
 
-    # ----------------------------
-    # Connections (transitions) — respects min_edge (visual-only)
-    # ----------------------------
-    st.subheader("Connections (transitions)")
-    edge_counts = build_edges(df_model)
-    if edge_counts.empty:
-        st.info("No transitions found after current filters.")
-    else:
-        show_table(edge_counts[edge_counts["count"] >= min_edge], use_container_width=True)
-
-    # ----------------------------
-    # PM4Py visualizations (clean, frequency, performance, DFG)
-    # ----------------------------
-    st.subheader("Discovered Process Map")
-    try:
-        # Lazy imports so app still loads without pm4py
-        from pm4py.objects.log.util import dataframe_utils
-        from pm4py.objects.conversion.log import converter as log_converter
-        from pm4py.algo.discovery.inductive import algorithm as inductive_miner
-        from pm4py.visualization.petri_net import visualizer as pn_visualizer
-        from pm4py.visualization.process_tree import visualizer as pt_visualizer
-        from pm4py.objects.conversion.process_tree import converter as pt_converter
-        from pm4py.objects.process_tree import obj as pt_obj
-        from pm4py.algo.discovery.dfg import algorithm as dfg_discovery
-        from pm4py.visualization.dfg import visualizer as dfg_visualization
-
-        # Prepare dataframe for PM4Py
-        pm_df = df_model.rename(columns={
-            "case_id": "case:concept:name",
-            "activity": "concept:name",
-            "timestamp": "time:timestamp"
-        }).copy()
-        pm_df["time:timestamp"] = pd.to_datetime(pm_df["time:timestamp"], errors="coerce")
-        pm_df = pm_df.dropna(subset=["time:timestamp"])
-        pm_df = dataframe_utils.convert_timestamp_columns_in_df(pm_df)
-
-        # Convert to event log
-        event_log = log_converter.apply(pm_df)
-
-        # Discover model
-        model = inductive_miner.apply(event_log)
-        if isinstance(model, pt_obj.ProcessTree):
-            tree = model
-            net, im, fm = pt_converter.apply(tree)
-            tree_gviz = pt_visualizer.apply(tree)
-        else:
-            net, im, fm = model
-            tree_gviz = None
-
-        tabs = st.tabs(["Clean Petri Net", "Frequency", "Performance", "DFG (with numbers)"])
-
-        # --- Clean Petri net ---
-        with tabs[0]:
-            gviz_pn = pn_visualizer.apply(net, im, fm)
-            st.graphviz_chart(gviz_pn.source, use_container_width=True)
-            if tree_gviz is not None:
-                st.caption("Process Tree (discovered)")
-                st.graphviz_chart(tree_gviz.source, use_container_width=True)
-
-        # --- Frequency-decorated Petri net ---
-        with tabs[1]:
-            try:
-                gviz_freq = pn_visualizer.apply(
-                    net, im, fm,
-                    variant=pn_visualizer.Variants.FREQUENCY,
-                    log=event_log
-                )
-                st.graphviz_chart(gviz_freq.source, use_container_width=True)
-                st.caption("Numbers reflect frequencies from the filtered log.")
-            except Exception as e:
-                st.info(f"Frequency decoration not available: {e}")
-
-        # --- Performance-decorated Petri net ---
-        with tabs[2]:
-            try:
-                gviz_perf = pn_visualizer.apply(
-                    net, im, fm,
-                    variant=pn_visualizer.Variants.PERFORMANCE,
-                    log=event_log
-                )
-                st.graphviz_chart(gviz_perf.source, use_container_width=True)
-                st.caption("Numbers reflect performance (e.g., average durations) computed from timestamps.")
-            except Exception as e:
-                st.info(f"Performance decoration not available: {e}")
-
-        # --- DFG with numbers (respects min_edge visually) ---
-        with tabs[3]:
-            try:
-                dfg_freq = dfg_discovery.apply(event_log)  # {(a,b): count}
-                dfg_freq_filtered = {k: v for k, v in dfg_freq.items() if v >= min_edge}
-                dfg_freq_gviz = dfg_visualization.apply(
-                    dfg_freq_filtered if dfg_freq_filtered else dfg_freq,
-                    log=event_log,
-                    variant=dfg_visualization.Variants.FREQUENCY
-                )
-                st.graphviz_chart(dfg_freq_gviz.source, use_container_width=True)
-                st.caption("DFG (Frequency): edge labels show counts. Low-frequency edges hidden per slider.")
-
-                dfg_perf_gviz = dfg_visualization.apply(
-                    dfg_freq_filtered if dfg_freq_filtered else dfg_freq,
-                    log=event_log,
-                    variant=dfg_visualization.Variants.PERFORMANCE
-                )
-                st.graphviz_chart(dfg_perf_gviz.source, use_container_width=True)
-                st.caption("DFG (Performance): edge labels show avg durations. Low-frequency edges hidden per slider.")
-            except Exception as e:
-                st.info(f"DFG visualization not available: {e}")
-
-    except ModuleNotFoundError:
-        st.error("PM4Py not found. Please ensure pm4py and graphviz are installed.")
-    except Exception as e:
-        st.warning(f"Could not render process map: {e}")
-
-    # ----------------------------
-    # Credits
-    # ----------------------------
-    st.markdown("---")
-    with st.expander("Credits", expanded=False):
-        st.markdown(
-            """
-**Credits**  
-Created by **Dennis Arrindell** — creator of the best selling online course about Process Mining on Udemy.
-
-100% Vibe coded using ChatGPT
-
-Inspired by the pioneering work of **Wil van der Aalst**, the “godfather of process mining.”  
-
-Powered by the **PM4Py** process mining library, created by **Sebastiaan J. van Zelst** and contributors: https://pm4py.fit.fraunhofer.de/
-
-Built with Python and other open-source libraries (pandas, Streamlit, Graphviz, etc.).  
-
-Full technical information, installation steps, and source code available in the **GitHub repository**.
-            """
-        )
+st.caption("OV Process Studio · Orijinal Mini Process Miner: Dennis Arrindell · PM4Py · Graphviz")
